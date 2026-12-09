@@ -37,7 +37,7 @@ export function Footer({
   const email = site.email ?? "";
   const footerColumns = site.nav.footerColumns ?? [];
   const legalLinks = site.nav.legalLinks ?? [];
-  const copyright = site.nav.copyright || site.siteName || "PixelSkill";
+  const copyright = site.nav.copyright || site.siteName || "PixelsSkill";
 
   return (
     <footer className="bg-navy text-white/80">
@@ -49,8 +49,9 @@ export function Footer({
 
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-2 lg:grid-cols-[1.2fr_1.5fr_1fr_1fr_1.1fr]">
         <div>
+          
           <p className="text-xl font-bold text-white">
-            {site.siteName || "PixelSkill"}
+            {site.siteName || "PixelsSkill"}
           </p>
 
           {site.nav.footerDescription && (

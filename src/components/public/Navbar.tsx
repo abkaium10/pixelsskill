@@ -53,7 +53,8 @@ export function Navbar({ services, phone, email, logoUrl, logoAlt = "PixelSkill"
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4">
           <Link href="/" className="flex items-center gap-2 text-lg font-bold text-white">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            {logoUrl ? <img src={logoUrl} alt={logoAlt} className="h-8 w-auto" width={120} height={32} /> : <span>Pixel<span className="text-cyan">Skill</span></span>}
+            {logoUrl ? <img src={logoUrl} alt={logoAlt} className="h-12 w-auto" width={120} height={32} /> : <span>Pixels<span className="text-cyan">Skill</span></span>}
+            <span>Pixels <span className="text-cyan">Skill</span></span>
           </Link>
 
           <div className="hidden items-center gap-0.5 xl:flex">
