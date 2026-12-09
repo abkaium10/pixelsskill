@@ -1,3 +1,7 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 const prod = process.env.NODE_ENV === "production";
 // Content-Security-Policy. Next.js needs inline bootstrap scripts, so script-src keeps 'unsafe-inline' (no eval in production).
 const csp = [
@@ -24,6 +28,7 @@ const securityHeaders = [
 ];
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  outputFileTracingRoot: projectRoot,
   poweredByHeader: false,
   reactStrictMode: true,
   compress: true,
