@@ -21,7 +21,8 @@ export default async function PublicLayout({
   const org = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: site.orgLegalName || site.siteName,
+    name: site.orgLegalName || "Pixelsskill",
+    alternateName: "Pixelskill",
     url: SITE_URL,
     sameAs: socialLinks(site).map((s) => s.url),
     ...(site.logoUrl ? {} : { logo: `${SITE_URL}/icon-512.png` }),
