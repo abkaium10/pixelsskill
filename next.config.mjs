@@ -43,9 +43,19 @@ const nextConfig = {
       { source: "/api/:path*", headers: [{ key: "Cache-Control", value: "no-store" }, { key: "X-Robots-Tag", value: "noindex" }] },
     ];
   },
-  async redirects() {
-    // single canonical service route: /services/[slug]
-    return [{ source: "/service/:slug", destination: "/services/:slug", permanent: true }];
-  },
+async redirects() {
+  return [
+    {
+      source: "/service/:slug",
+      destination: "/services/:slug",
+      permanent: true,
+    },
+    {
+      source: "/testimonialsReviews",
+      destination: "/testimonials",
+      permanent: true,
+    },
+  ];
+},
 };
 export default nextConfig;
