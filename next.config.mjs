@@ -55,6 +55,16 @@ async redirects() {
       destination: "/testimonials",
       permanent: true,
     },
+    {
+      source: "/contactContact",
+      destination: "/contact",
+      permanent: true,
+    },
+    {
+      source: "/aboutAbout",
+      destination: "/about",
+      permanent: true,
+    },
   ];
 },
 };
