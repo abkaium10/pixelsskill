@@ -43,8 +43,20 @@ const nextConfig = {
       { source: "/api/:path*", headers: [{ key: "Cache-Control", value: "no-store" }, { key: "X-Robots-Tag", value: "noindex" }] },
     ];
   },
+
 async redirects() {
   return [
+    {
+      source: "/:path*",
+      has: [
+        {
+          type: "host",
+          value: "www.pixelsskill.com",
+        },
+      ],
+      destination: "https://pixelsskill.com/:path*",
+      permanent: true,
+    },
     {
       source: "/service/:slug",
       destination: "/services/:slug",
@@ -67,5 +79,6 @@ async redirects() {
     },
   ];
 },
+
 };
 export default nextConfig;
