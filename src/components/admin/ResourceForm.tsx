@@ -70,9 +70,9 @@ function FieldInput({ f, value, onChange, path, ctx }: { f: Field; value: any; o
 }
 
 type Props = { fields: Field[]; title: string; initial: Record<string, any>; media: Record<string, MediaItem>; relations: Rel;
-  save: { url: string; method: "POST" | "PUT" }; hasStatus: boolean; backHref?: string; viewHref?: string | null; afterCreate?: (id: string) => string };
+  save: { url: string; method: "POST" | "PUT" }; hasStatus: boolean; backHref?: string; viewHref?: string | null; afterCreatePath?: string };
 
-export function ResourceForm({ fields, title, initial, media, relations, save, hasStatus, backHref, viewHref, afterCreate }: Props) {
+export function ResourceForm({ fields, title, initial, media, relations, save, hasStatus, backHref, viewHref, afterCreatePath }: Props) {
   const router = useRouter();
   const [data, setData] = useState<Record<string, any>>({ ...blank(fields), ...initial });
   const [cache, setCache] = useState(media);
@@ -108,7 +108,7 @@ export function ResourceForm({ fields, title, initial, media, relations, save, h
       }
       setDirty(false); if (status) setData((d) => ({ ...d, status }));
       setMsg({ ok: true, text: status === "PUBLISHED" ? "Published. Public pages were refreshed." : status === "DRAFT" ? "Saved as draft." : "Saved. Changes are live." });
-      if (save.method === "POST" && j.id && afterCreate) router.replace(afterCreate(j.id)); else router.refresh();
+      if (save.method === "POST" && j.id && afterCreatePath) router.replace(`${afterCreatePath}${j.id}`); else router.refresh();
     } catch { setMsg({ ok: false, text: "Network error. Please try again." }); } finally { setBusy(false); }
   }
 
